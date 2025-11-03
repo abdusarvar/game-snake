@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Node / package managers
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Logs
+*.log
+**/*.log
+
+# Editors
+.vscode/
+.idea/
+
+# Others
+Thumbs.db
+*.pid
+
