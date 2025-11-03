@@ -1,0 +1,129 @@
+:root {
+  --bg: #0f1220;
+  --panel: #161a2e;
+  --text: #eef1ff;
+  --accent: #6ae3ff;
+  --snake: #7efc8a;
+  --snake-head: #5ad56a;
+  --food: #ff6a6a;
+  --grid: #242945;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 800px at 20% 10%, #141935 0%, var(--bg) 60%);
+  display: grid;
+  place-items: center;
+}
+
+.container {
+  width: min(92vw, 720px);
+}
+
+h1 {
+  margin: 16px 0 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+canvas#game {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: linear-gradient(180deg, #12162b 0%, var(--panel) 100%);
+  border-radius: 14px;
+  border: 8px solid #1e2340; /* жирные бордера */
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: rgba(22, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+}
+
+.score {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.controls p {
+  margin: 0;
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .hud {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Layout: игровая сцена слева, меню справа */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 16px;
+}
+
+.stage {
+  display: block;
+}
+
+.menu {
+  background: rgba(22, 26, 46, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: fit-content;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: #1a1f3a;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover { background: #20264a; }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  border-color: #5fcff0;
+  background: linear-gradient(180deg, #2a345f, #20264a);
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .menu {
+    order: -1;
+  }
+}
+
+

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Game — Snake</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Змейка</h1>
+      <section class="layout">
+        <div class="stage">
+          <canvas id="game" width="480" height="480" aria-label="Поле игры Змейка" role="img"></canvas>
+          <div class="hud">
+            <div class="score">Счёт: <span id="score">0</span></div>
+            <div class="controls">
+              <p>Управление: стрелки или WASD. Пауза: Space. Перезапуск: R.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="menu" aria-label="Меню игры">
+          <button id="btn-start" class="btn primary" type="button">Начать</button>
+          <button id="btn-pause" class="btn" type="button">Пауза</button>
+        </aside>
+      </section>
+    </main>
+    <script src="game.js"></script>
+  </body>
+  </html>
+
+
