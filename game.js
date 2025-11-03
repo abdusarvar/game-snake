@@ -29,6 +29,10 @@
   let gameOver = false;
   let tickMs = speedStartMs;
   let hasStarted = false;
+  /** @type {{x:number,y:number}[]} */
+  let bombs = [];
+  const bombSpawnIntervalMs = 4000;
+  let bombLastSpawnTs = 0;
 
   function resetGame(autoUnpause = true) {
     snake = [
@@ -43,6 +47,8 @@
     gameOver = false;
     paused = !autoUnpause;
     hasStarted = autoUnpause;
+    bombs = [];
+    bombLastSpawnTs = 0;
     spawnFood();
     updateScore();
     updateUiButtons();
@@ -110,6 +116,29 @@
     setDirectionFromKey(e.code);
   });
 
+  function isOccupied(x, y) {
+    if (snake.some(seg => seg.x === x && seg.y === y)) return true;
+    if (food.x === x && food.y === y) return true;
+    if (bombs.some(b => b.x === x && b.y === y)) return true;
+    return false;
+  }
+
+  function getMaxBombs() {
+    return Math.min(6, 2 + Math.floor(score / 4));
+  }
+
+  function spawnBomb() {
+    for (let tries = 0; tries < 200; tries++) {
+      const x = Math.floor(Math.random() * gridSize);
+      const y = Math.floor(Math.random() * gridSize);
+      if (!isOccupied(x, y)) {
+        bombs.push({ x, y });
+        return true;
+      }
+    }
+    return false;
+  }
+
   // Touch controls for mobile
   let touchStart = null;
   canvas.addEventListener('touchstart', (e) => {
@@ -157,6 +186,11 @@
       gameOver = true;
       return;
     }
+    // Bomb collision
+    if (bombs.some(b => b.x === next.x && b.y === next.y)) {
+      gameOver = true;
+      return;
+    }
 
     snake.unshift(next);
     const ate = (next.x === food.x && next.y === food.y);
@@ -165,6 +199,10 @@
       updateScore();
       spawnFood();
       tickMs = Math.max(speedMinMs, tickMs - speedStepMs);
+      // After eating, try to add a bomb up to max
+      if (bombs.length < getMaxBombs()) {
+        spawnBomb();
+      }
     } else {
       snake.pop();
     }
@@ -206,6 +244,22 @@
     ctx.fill();
   }
 
+  function drawBombs() {
+    for (const b of bombs) {
+      const x = b.x * cellSize;
+      const y = b.y * cellSize;
+      // Base body
+      ctx.fillStyle = '#2a2f55';
+      ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
+      // Fuse
+      ctx.fillStyle = '#ffb84d';
+      ctx.fillRect(x + cellSize / 2 - 2, y + 3, 4, Math.max(4, cellSize / 4));
+      // Cap
+      ctx.fillStyle = '#e74c3c';
+      ctx.fillRect(x + 4, y + cellSize / 2, cellSize - 8, Math.max(4, cellSize / 4));
+    }
+  }
+
   function drawOverlay(text, subtext) {
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -224,6 +278,7 @@
     drawGrid();
     drawSnake();
     drawFood();
+    drawBombs();
 
     if (!hasStarted && !gameOver) {
       drawOverlay('Готово к старту', 'Нажмите «Начать» или Space');
@@ -246,6 +301,15 @@
       step();
       render();
       last = ts;
+    }
+    // Periodically spawn bombs up to cap
+    if (!paused && !gameOver && hasStarted) {
+      const cap = getMaxBombs();
+      if (bombs.length < cap && (bombLastSpawnTs === 0 || ts - bombLastSpawnTs >= bombSpawnIntervalMs)) {
+        if (spawnBomb()) {
+          bombLastSpawnTs = ts;
+        }
+      }
     }
   }
 
